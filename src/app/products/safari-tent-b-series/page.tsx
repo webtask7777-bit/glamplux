@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { product } from "@/data/safari-tent-b-series";
 import SpecsTable from "@/components/SpecsTable";
 import DimensionDiagram from "@/components/DimensionDiagram";
@@ -15,89 +16,160 @@ export const metadata: Metadata = {
 };
 
 export default function SafariTentBSeries() {
+  const discountPct = Math.round(
+    (1 - product.price.discounted / product.price.original) * 100
+  );
+
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-forest to-forest-light text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="flex items-center gap-2 mb-4">
-            <Link
-              href="/"
-              className="text-sm text-white/60 hover:text-white transition-colors"
-            >
+    <div className="pb-20 lg:pb-0">
+      {/* ===================== STICKY MOBILE QUICK-BUY BAR ===================== */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-sand/50 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[10px] uppercase tracking-wider text-charcoal-light font-medium">
+              Starting at
+            </span>
+            <span className="text-xl font-bold text-charcoal leading-none">
+              &#8377;{product.price.discounted.toLocaleString("en-IN")}
+            </span>
+          </div>
+          <a
+            href="#downloads"
+            className="flex-1 max-w-[200px] inline-flex items-center justify-center bg-brown hover:bg-brown-light text-white font-semibold px-5 py-3 rounded-xl transition-colors text-sm shadow-lg"
+          >
+            Download BOM &rarr;
+          </a>
+        </div>
+      </div>
+
+      {/* ===================== HERO ===================== */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/tent-hero-200.png"
+            alt="Safari Tent B Series — Premium Glamping Tent"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/40" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+          <div className="flex items-center gap-2 mb-8">
+            <Link href="/" className="text-sm text-white/50 hover:text-white transition-colors">
               Home
             </Link>
-            <span className="text-white/40">/</span>
-            <span className="text-sm">Safari Tent B Series</span>
+            <span className="text-white/30">/</span>
+            <Link href="/products" className="text-sm text-white/50 hover:text-white transition-colors">
+              Products
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-sm text-white/80">Safari Tent B Series</span>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-xs bg-white/15 px-3 py-1 rounded-full">
-                  B Series
-                </span>
-                <span className="text-xs bg-brown/50 px-3 py-1 rounded-full">
-                  Premium
-                </span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-                {product.name}
-              </h1>
-              <p className="text-white/80 leading-relaxed mb-6 max-w-lg">
-                {product.description}
-              </p>
-              <div className="grid grid-cols-3 gap-4 mb-8">
-                <div className="bg-white/10 rounded-xl p-4 text-center">
-                  <div className="text-2xl font-bold">5m</div>
-                  <div className="text-xs text-white/60">Width</div>
-                </div>
-                <div className="bg-white/10 rounded-xl p-4 text-center">
-                  <div className="text-2xl font-bold">4.3m</div>
-                  <div className="text-xs text-white/60">Height</div>
-                </div>
-                <div className="bg-white/10 rounded-xl p-4 text-center">
-                  <div className="text-2xl font-bold">1.7m</div>
-                  <div className="text-xs text-white/60">Wall Height</div>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="/installation"
-                  className="inline-flex items-center justify-center bg-brown hover:bg-brown-light text-white font-medium px-6 py-3 rounded-xl transition-colors"
-                >
-                  Installation Guide
-                </Link>
-                <a
-                  href="#downloads"
-                  className="inline-flex items-center justify-center border-2 border-white/30 hover:bg-white/10 text-white font-medium px-6 py-3 rounded-xl transition-colors"
-                >
-                  Download BOM
-                </a>
-              </div>
+
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-amber-300 border border-amber-300/40 px-4 py-1.5 rounded-full">
+                B Series
+              </span>
+              <span className="text-[11px] uppercase tracking-widest font-semibold text-white/70 border border-white/20 px-4 py-1.5 rounded-full">
+                Premium Collection
+              </span>
             </div>
-            <div className="flex justify-center">
-              <svg
-                viewBox="0 0 300 250"
-                className="w-full max-w-xs opacity-30"
-                fill="none"
-                stroke="white"
-                strokeWidth="1.5"
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+              {product.name}
+            </h1>
+            <p className="text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
+              {product.description}
+            </p>
+
+            {/* Price */}
+            <div className="flex items-baseline gap-3 mb-8">
+              <span className="text-3xl sm:text-4xl font-bold text-white">
+                &#8377;{product.price.discounted.toLocaleString("en-IN")}
+              </span>
+              <span className="text-lg text-white/40 line-through">
+                &#8377;{product.price.original.toLocaleString("en-IN")}
+              </span>
+              <span className="text-sm font-medium text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full">
+                {discountPct}% OFF
+              </span>
+            </div>
+
+            {/* Spec pills */}
+            <div className="flex flex-wrap gap-3 mb-8">
+              {[
+                { label: "Width", value: "5m" },
+                { label: "Length", value: "7m" },
+                { label: "Height", value: "4.3m" },
+                { label: "Wall", value: "1.7m" },
+                { label: "Area", value: "35 sq m" },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2"
+                >
+                  <span className="text-sm font-bold text-white">{s.value}</span>
+                  <span className="text-xs text-white/50">{s.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-3 mb-8">
+              <a
+                href="#downloads"
+                className="inline-flex items-center justify-center bg-brown hover:bg-brown-light text-white font-semibold px-8 py-3.5 rounded-xl transition-colors text-base shadow-lg"
               >
-                <polygon points="150,20 280,160 20,160" />
-                <line x1="150" y1="20" x2="150" y2="160" />
-                <rect x="60" y="160" width="180" height="50" />
-                <line x1="20" y1="160" x2="5" y2="210" />
-                <line x1="280" y1="160" x2="295" y2="210" />
-                <line x1="5" y1="210" x2="295" y2="210" />
-                <rect x="120" y="170" width="60" height="40" rx="2" />
-              </svg>
+                Download BOM &rarr;
+              </a>
+              <a
+                href="#3d-explorer"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-medium px-8 py-3.5 rounded-xl transition-colors text-base"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                  <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+                </svg>
+                Explore in 3D
+              </a>
+              <a
+                href="#roi"
+                className="inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-medium px-8 py-3.5 rounded-xl transition-colors text-base"
+              >
+                Calculate ROI
+              </a>
+            </div>
+
+            {/* Trust strip */}
+            <div className="flex flex-wrap items-center gap-5 text-white/50 text-sm">
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                Modular Assembly
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                360-500 GSM Canvas
+              </div>
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                3 Year Warranty
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3D Model */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section id="3d-explorer" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h2 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">
           Interactive 3D View
         </h2>
@@ -324,7 +396,7 @@ export default function SafariTentBSeries() {
       </section>
 
       {/* ROI Calculator */}
-      <section className="bg-white">
+      <section id="roi" className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <h2 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">
             Calculate Your ROI Before You Invest

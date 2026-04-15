@@ -4,6 +4,7 @@ import { product } from "@/data/safari-tent-d2-series";
 import SpecsTable from "@/components/SpecsTable";
 import DimensionDiagram from "@/components/DimensionDiagram";
 import RealisticTentWrapper from "@/components/RealisticTentWrapper";
+import PriceEstimator from "@/components/PriceEstimator";
 import ROICalculator from "@/components/ROICalculator";
 import FAQSection from "@/components/FAQSection";
 import SewingPlan from "@/components/SewingPlan";
@@ -18,7 +19,22 @@ export const metadata: Metadata = {
 
 export default function SafariTentD2Series() {
   return (
-    <div>
+    <div className="pb-20 lg:pb-0">
+      {/* ===================== STICKY MOBILE QUICK-BUY BAR ===================== */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-sand/50 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[10px] uppercase tracking-wider text-charcoal-light font-medium">Starting at</span>
+            <span className="text-xl font-bold text-charcoal leading-none">
+              &#8377;{product.price.discounted.toLocaleString("en-IN")}
+            </span>
+          </div>
+          <a href="#estimator" className="flex-1 max-w-[200px] inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-charcoal font-semibold px-5 py-3 rounded-xl transition-colors text-sm shadow-lg shadow-amber-500/20">
+            Build Estimate &rarr;
+          </a>
+        </div>
+      </div>
+
       {/* ===================== HERO ===================== */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
@@ -89,8 +105,12 @@ export default function SafariTentD2Series() {
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <a href="#enquire" className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-charcoal font-semibold px-8 py-3.5 rounded-xl transition-colors text-base">
-                Get Quote &rarr;
+              <a href="#estimator" className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-charcoal font-semibold px-8 py-3.5 rounded-xl transition-colors text-base shadow-lg shadow-amber-500/20">
+                Build Estimate &rarr;
+              </a>
+              <a href="#3d-explorer" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-medium px-8 py-3.5 rounded-xl transition-colors text-base">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+                Explore in 3D
               </a>
               <a href="#downloads" className="inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-medium px-8 py-3.5 rounded-xl transition-colors text-base">
                 Download Brochure
@@ -113,6 +133,83 @@ export default function SafariTentD2Series() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ===================== 3D EXPLORER — FLAGSHIP SECTION ===================== */}
+      <section id="3d-explorer" className="bg-gradient-to-b from-charcoal via-charcoal to-forest/20 border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+            <div>
+              <span className="inline-block text-[11px] uppercase tracking-widest font-semibold text-amber-300 border border-amber-300/40 px-3 py-1 rounded-full mb-4">
+                Interactive 3D Explorer
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
+                Inspect every bolt, <br className="hidden sm:block" />seam & structural joint.
+              </h2>
+              <p className="text-white/60 max-w-xl leading-relaxed">
+                A fully interactive 3D model with 50+ named parts. Click any component to see its material, quantity, role & BOM reference — the same data your fabricator will get.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: "50+ Parts", icon: "[+]" },
+                { label: "5 View Modes", icon: "[V]" },
+                { label: "Exploded View", icon: "[X]" },
+                { label: "Click to Inspect", icon: "[i]" },
+              ].map((b) => (
+                <span key={b.label} className="inline-flex items-center gap-2 text-xs font-medium text-white/70 bg-white/5 border border-white/10 rounded-full px-3 py-1.5">
+                  <span className="text-amber-300 font-mono text-[10px]">{b.icon}</span>
+                  {b.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* 3D viewer — premium frame with subtle glow */}
+          <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent shadow-2xl">
+            <div className="absolute -inset-px rounded-3xl bg-gradient-to-br from-amber-300/10 via-transparent to-forest/10 pointer-events-none" />
+            <div className="relative">
+              <RealisticTentWrapper />
+            </div>
+          </div>
+
+          {/* How-to hints */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-8">
+            {[
+              { title: "Drag", desc: "Rotate the model", icon: "↔" },
+              { title: "Scroll", desc: "Zoom in/out", icon: "⊙" },
+              { title: "Click a part", desc: "See its spec & BOM", icon: "◉" },
+              { title: "Switch modes", desc: "Skeleton / Roof / Walls / Interior / Floor", icon: "▦" },
+            ].map((h) => (
+              <div key={h.title} className="flex items-start gap-3 bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+                <div className="text-amber-300 text-xl leading-none shrink-0 mt-0.5">{h.icon}</div>
+                <div>
+                  <div className="font-semibold text-white text-sm">{h.title}</div>
+                  <div className="text-xs text-white/50 leading-snug">{h.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== LIVE PRICE ESTIMATOR ===================== */}
+      <section id="estimator" className="bg-gradient-to-b from-cream via-white to-cream border-t border-sand/50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div className="text-center mb-10">
+            <span className="inline-block text-[11px] uppercase tracking-widest font-semibold text-forest border border-forest/30 px-3 py-1 rounded-full mb-4">
+              Transparent Pricing
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-3 leading-tight">
+              Configure your order, see the price live.
+            </h2>
+            <p className="text-charcoal-light max-w-2xl mx-auto">
+              Pick quantity, add-ons, and delivery zone — the estimate updates in real time. GST and bulk discounts applied automatically. Send it straight to our team on WhatsApp.
+            </p>
+          </div>
+
+          <PriceEstimator basePrice={product.price.discounted} whatsappNumber="919876543210" />
         </div>
       </section>
 
@@ -161,25 +258,23 @@ export default function SafariTentD2Series() {
             {[
               {
                 title: "UV-Protection Canvas",
-                subtitle: "Engineered for Sun Resistance",
-                cta: "Explore Technology",
+                subtitle: "360-500 GSM PU-coated canvas, engineered for sun resistance",
                 gradient: "from-amber-100 via-amber-200/80 to-amber-300/60",
               },
               {
-                title: "Heavy-Duty Eyelets",
-                subtitle: "Reinforced Strength, Unwavering Support",
-                cta: "Explore Technology",
+                title: "Brass Grommets",
+                subtitle: "Reinforced strength at every rope & stake attachment point",
                 gradient: "from-stone-100 via-stone-200/80 to-stone-300/60",
               },
               {
-                title: "3M Velcro",
-                subtitle: "Trusted 3M Velcro strips for quick fastening and release.",
-                cta: "Discover Benefits",
+                title: "3M Dual Lock",
+                subtitle: "Industrial velcro strips for quick canvas-to-frame fastening",
                 gradient: "from-amber-200/80 via-yellow-100/60 to-amber-100",
               },
             ].map((card) => (
-              <div
+              <a
                 key={card.title}
+                href="#3d-explorer"
                 className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${card.gradient} p-8 min-h-[260px] flex flex-col justify-end group`}
               >
                 {/* Decorative light ray */}
@@ -189,9 +284,9 @@ export default function SafariTentD2Series() {
                 </h3>
                 <p className="text-sm text-charcoal/70 mb-4 relative z-10 max-w-[220px]">{card.subtitle}</p>
                 <span className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-charcoal border border-charcoal/40 rounded-full px-4 py-2 w-fit group-hover:bg-charcoal group-hover:text-white transition-colors relative z-10">
-                  {card.cta}
+                  See it in 3D &rarr;
                 </span>
-              </div>
+              </a>
             ))}
           </div>
 
@@ -199,20 +294,19 @@ export default function SafariTentD2Series() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               {
-                title: "YKK Zippers",
-                subtitle: "Durable, Reliable, Smooth. Built for the elements.",
-                cta: "Explore Features",
+                title: "YKK #10 Zippers",
+                subtitle: "Heavy-duty coil zippers, dual-slider, UV-resistant tape",
                 gradient: "from-stone-200/80 via-stone-100 to-stone-200/60",
               },
               {
-                title: "Waterproof Canvas",
-                subtitle: "Durable, Breathable, All-Weather Protection",
-                cta: "Explore Technology",
+                title: "PU Seam Tape",
+                subtitle: "22mm hot-melt waterproof tape on every double-lap felled seam",
                 gradient: "from-amber-100 via-amber-200/70 to-yellow-100/60",
               },
             ].map((card) => (
-              <div
+              <a
                 key={card.title}
+                href="#3d-explorer"
                 className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${card.gradient} p-8 min-h-[260px] flex flex-col justify-end group`}
               >
                 <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-white/30 to-transparent pointer-events-none" />
@@ -221,9 +315,9 @@ export default function SafariTentD2Series() {
                 </h3>
                 <p className="text-sm text-charcoal/70 mb-4 relative z-10 max-w-[260px]">{card.subtitle}</p>
                 <span className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-charcoal border border-charcoal/40 rounded-full px-4 py-2 w-fit group-hover:bg-charcoal group-hover:text-white transition-colors relative z-10">
-                  {card.cta}
+                  See it in 3D &rarr;
                 </span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -288,19 +382,6 @@ export default function SafariTentD2Series() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ===================== 3D MODEL ===================== */}
-      <section className="bg-gradient-to-b from-cream to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <h2 className="text-3xl sm:text-4xl font-bold text-charcoal mb-2">
-            Explore in 3D
-          </h2>
-          <p className="text-charcoal-light mb-8">
-            Drag to rotate, scroll to zoom. Scale model based on manufacturing guide dimensions.
-          </p>
-          <RealisticTentWrapper />
         </div>
       </section>
 

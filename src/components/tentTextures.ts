@@ -579,3 +579,127 @@ export function getRugTexture(): THREE.CanvasTexture {
   _rugTex = createRugTexture();
   return _rugTex;
 }
+
+// ═══════════════════════════════════════════════════════════════
+// 2A. PVC COATED FABRIC — Color Map (750G/M2 roof membrane)
+// ═══════════════════════════════════════════════════════════════
+
+function createPVCCoatedTexture(): THREE.CanvasTexture {
+  const S = 256;
+  const [canvas, ctx] = makeCanvas(S, S);
+  const rand = seededRandom(88);
+
+  // Base fill — light gray-white (color prop will tint to final shade)
+  ctx.fillStyle = "#E8E4E0";
+  ctx.fillRect(0, 0, S, S);
+
+  // Smooth PVC surface variations — large soft brightness patches
+  for (let i = 0; i < 30; i++) {
+    const px = rand() * S;
+    const py = rand() * S;
+    const radius = 20 + rand() * 40;
+    const bright = rand() > 0.5;
+    const grad = ctx.createRadialGradient(px, py, 0, px, py, radius);
+    grad.addColorStop(0, bright ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)");
+    grad.addColorStop(1, "rgba(128,128,128,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(px - radius, py - radius, radius * 2, radius * 2);
+  }
+
+  // Very faint underlying weave grid — barely visible through PVC coating
+  const weaveSpacing = 6;
+  ctx.globalAlpha = 0.03;
+  ctx.strokeStyle = "#000";
+  ctx.lineWidth = 0.5;
+  for (let y = 0; y < S; y += weaveSpacing) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(S, y);
+    ctx.stroke();
+  }
+  for (let x = 0; x < S; x += weaveSpacing) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, S);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1.0;
+
+  // Tiny surface imperfections — micro-dots
+  for (let i = 0; i < 20; i++) {
+    ctx.fillStyle = `rgba(0, 0, 0, ${0.01 + rand() * 0.02})`;
+    ctx.fillRect(
+      Math.floor(rand() * S),
+      Math.floor(rand() * S),
+      1 + rand() * 2, 1 + rand() * 2
+    );
+  }
+
+  return finishTexture(canvas, 20, 20);
+}
+
+let _pvcTex: THREE.CanvasTexture | null = null;
+export function getPVCCoatedTexture(): THREE.CanvasTexture {
+  if (_pvcTex) return _pvcTex;
+  _pvcTex = createPVCCoatedTexture();
+  return _pvcTex;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 2B. PVC COATED FABRIC — Normal Map
+// ═══════════════════════════════════════════════════════════════
+
+function createPVCCoatedNormalMap(): THREE.CanvasTexture {
+  const S = 256;
+  const [canvas, ctx] = makeCanvas(S, S);
+  const rand = seededRandom(88); // same seed for alignment
+
+  // Neutral base
+  ctx.fillStyle = "rgb(128, 128, 255)";
+  ctx.fillRect(0, 0, S, S);
+
+  // Subtle undulation — gentle large patches
+  for (let i = 0; i < 30; i++) {
+    const px = rand() * S;
+    const py = rand() * S;
+    const radius = 20 + rand() * 40;
+    rand(); // skip bright check
+    const r = 124 + Math.floor(rand() * 8); // 124-132 range (±4 from 128)
+    const g = 124 + Math.floor(rand() * 8);
+    const grad = ctx.createRadialGradient(px, py, 0, px, py, radius);
+    grad.addColorStop(0, `rgb(${r}, ${g}, 255)`);
+    grad.addColorStop(1, "rgb(128, 128, 255)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(px - radius, py - radius, radius * 2, radius * 2);
+  }
+
+  // Faint weave impression — barely-there grid bumps
+  const weaveSpacing = 6;
+  for (let y = 0; y < S; y += weaveSpacing) {
+    ctx.strokeStyle = "rgb(130, 128, 255)"; // very slight bump
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(S, y);
+    ctx.stroke();
+    ctx.strokeStyle = "rgb(126, 128, 255)";
+    ctx.beginPath();
+    ctx.moveTo(0, y + 1);
+    ctx.lineTo(S, y + 1);
+    ctx.stroke();
+  }
+
+  // Skip micro-dot rands to stay aligned
+  for (let i = 0; i < 20; i++) {
+    rand(); rand(); rand();
+  }
+
+  return finishNormalMap(canvas, 20, 20);
+}
+
+let _pvcNorm: THREE.CanvasTexture | null = null;
+export function getPVCCoatedNormalMap(): THREE.CanvasTexture {
+  if (_pvcNorm) return _pvcNorm;
+  _pvcNorm = createPVCCoatedNormalMap();
+  return _pvcNorm;
+}

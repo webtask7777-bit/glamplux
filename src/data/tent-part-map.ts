@@ -40,7 +40,8 @@ export const PART_REGISTRY: TentPart[] = [
 
   // ── BASE ──
   { id: "wooden-deck", label: "Wooden Deck", category: "wooden", fallback: { description: "Raised timber platform (35cm) with joists at 400mm c/c, 25mm decking boards, concrete pier blocks", material: "Treated Pine Wood", role: "Foundation platform", qty: 1 } },
-  { id: "guy-ropes", label: "Lateral Guy Lines", category: "hardware", bomName: "Guy Ropes" },
+  { id: "guy-ropes", label: "Valance Tie-Down Rope", category: "hardware", fallback: { description: "Zigzag rope lacing through valance grommets down to short pegs near the tent edge — tensions the drip valance and keeps the eave fabric taut against wind uplift", material: "6mm polyester cord, ~25m total", role: "Valance tensioning", qty: 1 } },
+  { id: "lateral-guy-lines", label: "Lateral Guy Lines", category: "hardware", bomName: "Guy Ropes", fallback: { description: "5 structural guy lines per side (10 total) running from the eave beam down to ground stakes at ~45° — provides lateral bracing against wind load and keeps the tent frame stable", material: "8mm braided polyester, 3m per line", role: "Structural stability anchoring", qty: 10 } },
   { id: "stakes", label: "Helical Ground Anchors", category: "hardware", bomName: "Helical Screw Anchors" },
 
   // ── ADVANCED STRUCTURE ──

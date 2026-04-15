@@ -1,0 +1,13 @@
+{
+    "buildCommand": "next build",
+    "devCommand": "next dev",
+    "installCommand": "npm install",
+    "framework": "nextjs",
+    "outputDirectory": ".next",
+    "env": {
+        "NEXT_PUBLIC_SITE_URL": {
+            "description": "Public URL of the deployed site",
+            "required": false
+        }
+    }
+}
